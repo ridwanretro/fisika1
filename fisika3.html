@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ekspedisi Gelombang — Petualangan Fisika SMA bersama Shirly</title>
+
+  <!-- Font Google: Fredoka (Judul Game), Plus Jakarta Sans (Teks Utama), JetBrains Mono (Angka Telemetri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Menghubungkan File Gaya Visual Terpisah -->
+  <link rel="stylesheet" href="aset/style.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Layer Background Dinamis (Memanggil folder aset/) -->
+    <div id="dynamic-bg"></div>
+
+    <!-- =======================================================================
+         LAYAR 0: SPLASH SCREEN PEMBUKA (MENGAKTIFKAN BGSOUND & SUARA SHIRLY)
+         ======================================================================= -->
+    <section id="scr-splash" class="screen active">
+      <div class="splash-center-card">
+        <div class="splash-studio-tag">Ridwan Sukma - Retro Komputer mempersembahkan</div>
+        <div class="wave-crest-badge">〰️ Petualangan Sains Interaktif SMA</div>
+        <h1 class="splash-main-title">EKSPEDISI GELOMBANG</h1>
+        <p class="splash-sub-title">Petualangan Fisika SMA bersama Shirly</p>
+
+        <div class="splash-loader-wrap" id="splash-loader-wrap">
+          <div class="splash-load-track">
+            <div class="splash-load-fill" id="splash-load-fill"></div>
+          </div>
+          <div class="splash-load-label" id="splash-load-label">Menyiapkan instrumen gelombang...</div>
+        </div>
+
+        <button type="button" class="btn-splash-play hidden" id="btn-splash-start">
+          <span class="play-triangle">▶</span> MULAI EKSPEDISI
+        </button>
+      </div>
+
+      <footer class="lobby-footer-credit">
+        Ide Cerita Ridwan Sukma - Retro Komputer
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         LAYAR 1: LOBBY UTAMA (EKSPEDISI GELOMBANG BERSAMA SHIRLY)
+         ======================================================================= -->
+    <section id="scr-lobby" class="screen">
+      <header class="top-hud">
+        <!-- Lencana Profil Penjelajah di Kiri Atas -->
+        <div class="explorer-badge" id="btn-open-profile" title="Klik untuk mengatur nama &amp; kelas siswa">
+          <div class="crystal-emblem">✦</div>
+          <div class="explorer-meta">
+            <div class="explorer-title">
+              <span id="hud-player-name">Penjelajah Gelombang</span>
+              <span>· Pos <span id="hud-pos-progress">1</span>/5</span>
+              <span class="star-pill">★ <span id="hud-total-stars">0</span>/15</span>
+            </div>
+            <div class="progress-track-mini">
+              <div class="progress-fill-mini" id="hud-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris Tombol Utilitas di Kanan Atas -->
+        <nav class="utility-bar" aria-label="Menu Utilitas">
+          <button type="button" class="util-btn" data-modal="modal-notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span>Catatan</span>
+          </button>
+
+          <button type="button" class="util-btn" data-modal="modal-badges">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+            <span>Lencana</span>
+          </button>
+
+          <button type="button" class="util-btn" data-modal="modal-results">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+            <span>Hasil</span>
+          </button>
+
+          <button type="button" class="util-btn" data-modal="modal-settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Atur</span>
+          </button>
+
+          <button type="button" class="util-btn util-btn-music active" id="btn-bgm-toggle" title="Hidup/Matikan Musik Latar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span id="bgm-btn-label">Musik On</span>
+          </button>
+
+          <button type="button" class="util-btn" id="btn-fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+            <span>Penuh</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="lobby-grid">
+        <!-- Karakter Pemandu Shirly di Sisi Kiri -->
+        <div class="shirly-hero-box">
+          <div class="shirly-portrait-frame">
+            <img
+              id="lobby-shirly-img"
+              class="shirly-hero-img"
+              src="aset/shirly-senyum.png"
+              alt="Shirly Pemandu Ekspedisi Gelombang"
+            />
+          </div>
+          <span class="shirly-mood-pill mood-senyum" id="lobby-shirly-mood">😊 Shirly Menyapa</span>
+          <div class="shirly-speech-bubble" id="lobby-speech-bubble">
+            <div class="speech-top-row">
+              <strong>Shirly Pemandu:</strong>
+              <button type="button" class="btn-voice" id="btn-lobby-speak">🔊 Dengar Sapaan</button>
+            </div>
+            <p id="lobby-shirly-text">"Halo Penjelajah! Aku Shirly, pemandu ekspedisimu. Ayo klik Mode Petualangan untuk menjelajahi lima pos gelombang Fisika SMA!"</p>
+          </div>
+        </div>
+
+        <!-- Emblem Judul & 4 Kartu Mode di Sisi Kanan -->
+        <div class="lobby-main-zone">
+          <div class="emblem-title-card">
+            <div class="wave-crest-badge">〰️ Laboratorium Observatorium Fisika SMA</div>
+            <h1>EKSPEDISI GELOMBANG</h1>
+            <div class="emblem-subtitle">Petualangan Fisika SMA bersama Shirly</div>
+          </div>
+
+          <div class="mode-arc-grid">
+            <button type="button" class="mode-card" id="btn-mode-adventure">
+              <div class="mode-icon-ring">🧭</div>
+              <h3>Mode Petualangan</h3>
+              <span>Jelajahi 5 Pos bertahap, stabilkan gelombang &amp; taklukkan kuis</span>
+            </button>
+
+            <button type="button" class="mode-card" id="btn-mode-practice">
+              <div class="mode-icon-ring">🔬</div>
+              <h3>Latihan Konsep</h3>
+              <span>Buka bebas seluruh 5 simulator gelombang untuk eksperimen mandiri</span>
+            </button>
+
+            <button type="button" class="mode-card" id="btn-mode-challenge">
+              <div class="mode-icon-ring">⚡</div>
+              <h3>Tantangan Spektrum</h3>
+              <span>Uji kecepatan &amp; ketepatan analisis soal HOTS lintas gelombang</span>
+            </button>
+
+            <button type="button" class="mode-card" data-modal="modal-teacher">
+              <div class="mode-icon-ring">🎓</div>
+              <h3>Mode Kelas (Guru)</h3>
+              <span>Kelola bank soal, pantau rekap nilai kelas &amp; ekspor laporan</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="lobby-footer-credit">
+        Ide Cerita Ridwan Sukma - Retro Komputer
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         LAYAR 2: MODE PETUALANGAN — PETA 5 POS CERAH & PENUH WARNA
+         ======================================================================= -->
+    <section id="scr-map" class="screen adventure-colorful-screen">
+      <div class="panel-header adventure-header">
+        <div class="header-left">
+          <button type="button" class="btn-game-3d btn-coral" data-nav="scr-lobby">‹ Beranda</button>
+          <div>
+            <h2 id="map-mode-heading" class="heading-adventure">🧭 Peta Ekspedisi 5 Pos Gelombang</h2>
+            <p id="map-mode-sub" class="sub-adventure">Selesaikan simulasi &amp; tantangan soal di tiap pos untuk membuka pos berikutnya!</p>
+          </div>
+        </div>
+        <div class="header-right-pills">
+          <button type="button" class="btn-game-3d btn-sky btn-music-mini" id="btn-map-bgm">🎵 Musik On</button>
+          <span class="adventure-stat-chip chip-score">⚡ Skor: <span id="map-total-score">0</span></span>
+          <span class="adventure-stat-chip chip-stars">★ <span id="map-total-stars">0</span>/15</span>
+        </div>
+      </div>
+
+      <div class="pos-map-container">
+        <!-- Pita Pemandu Shirly & Jalur Langkah 5 Pos Berwarna -->
+        <div class="adventure-guide-strip">
+          <div class="map-shirly-mini-box">
+            <div class="map-shirly-avatar-wrap">
+              <img id="map-shirly-img" src="aset/shirly-senyum.png" alt="Shirly Pemandu Peta" />
+            </div>
+            <div class="map-shirly-say">
+              <div class="map-shirly-say-top">
+                <span class="shirly-mood-pill mood-senyum" id="map-shirly-mood">😊 Shirly Pemandu</span>
+                <button type="button" class="btn-voice" id="btn-map-speak">🔊 Dengar Panduan</button>
+              </div>
+              <p id="map-shirly-text">"Inilah peta 5 Pos Ekspedisi Gelombang! Pilih pos yang sudah terbuka untuk mulai bereksperimen!"</p>
+            </div>
+          </div>
+
+          <!-- Jalur Progres 5 Pos Berwarna -->
+          <div class="adventure-route-bar" id="adventure-route-bar"></div>
+        </div>
+
+        <!-- Kartu 5 Pos Berwarna-Warni -->
+        <div class="pos-cards-grid" id="pos-cards-grid"></div>
+      </div>
+
+      <footer class="lobby-footer-credit credit-colorful">
+        Ide Cerita Ridwan Sukma - Retro Komputer
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         LAYAR 3: ARENA SIMULASI POS FISIKA GELOMBANG (BERWARNA & INTERAKTIF)
+         ======================================================================= -->
+    <section id="scr-arena" class="screen adventure-colorful-screen">
+      <div class="panel-header adventure-header">
+        <div class="header-left">
+          <button type="button" class="btn-game-3d btn-coral" data-nav="scr-map">‹ Peta Pos</button>
+          <div>
+            <h2 id="arena-pos-title" class="heading-adventure">Pos 1: Gelombang Mekanik</h2>
+            <p id="arena-pos-subtitle" class="sub-adventure">Tali Bergetar: Amplitudo, Frekuensi &amp; Cepat Rambat</p>
+          </div>
+        </div>
+        <div class="header-right-pills">
+          <button type="button" class="btn-game-3d btn-sky btn-music-mini" id="btn-arena-bgm">🎵 Musik On</button>
+          <button type="button" class="btn-game-3d btn-violet" id="btn-arena-sound">🔊 Bunyi Uji</button>
+          <span class="adventure-stat-chip chip-stars">Pos <span id="arena-pos-num">1</span>/5</span>
+        </div>
+      </div>
+
+      <div class="arena-layout">
+        <!-- Kolom Kiri: Pemandu Shirly & Ekspresi Dinamis (Senyum / Mikir / Selebrasi) -->
+        <aside class="colorful-box shirly-arena-panel">
+          <div class="shirly-arena-portrait" id="arena-shirly-frame">
+            <img
+              id="arena-shirly-img"
+              class="shirly-arena-avatar"
+              src="aset/shirly-senyum.png"
+              alt="Shirly Pemandu"
+            />
+          </div>
+          <span class="shirly-mood-pill mood-senyum" id="arena-shirly-mood">😊 Shirly Menyapa</span>
+          <div class="dialog-box">
+            <div class="dialog-header">
+              <span>Panduan Shirly</span>
+              <button type="button" class="btn-voice" id="btn-speak-shirly" title="Bacakan panduan dengan suara">🔈 Bacakan</button>
+            </div>
+            <p id="arena-shirly-text">Selamat datang di Pos 1! Geser slider Amplitudo dan Frekuensi sampai panjang gelombang sesuai target misi ya!</p>
+          </div>
+        </aside>
+
+        <!-- Kolom Tengah: Kanvas Simulasi Gelombang Real-Time -->
+        <div class="colorful-box canvas-stage-panel">
+          <div class="mission-target-banner">
+            <div class="mission-target-text" id="arena-mission-target">
+              🎯 Misi: Atur panjang gelombang λ = 2,0 m dan amplitudo A = 15 cm
+            </div>
+            <div class="stability-pill" id="arena-stability-pill">
+              Menyelaraskan...
+            </div>
+          </div>
+
+          <div class="wave-canvas-wrap">
+            <canvas id="wave-canvas"></canvas>
+          </div>
+
+          <div class="telemetry-strip" id="arena-telemetry"></div>
+        </div>
+
+        <!-- Kolom Kanan: Panel Kontrol Slider Berwarna & Tombol Kuis -->
+        <aside class="colorful-box">
+          <h3 class="panel-side-title">🎛️ Panel Kendali Gelombang</h3>
+          <div id="arena-controls-container" class="controls-stack"></div>
+
+          <div class="formula-card" id="arena-formula-box">
+            <strong>Rumus Kunci:</strong> v = λ · f &nbsp;|&nbsp; T = 1 / f
+          </div>
+
+          <div class="arena-actions-stack">
+            <button type="button" class="btn-game-3d btn-emerald btn-block" id="btn-start-pos-quiz">
+              📝 Mulai Tantangan Soal Pos Ini
+            </button>
+            <button type="button" class="btn-game-3d btn-amber btn-block" id="btn-reset-sim">
+              ↺ Reset Parameter
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: TANTANGAN SOAL KUIS PER POS / TANTANGAN SPEKTRUM
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-quiz">
+    <div class="modal-card modal-colorful">
+      <div class="modal-head">
+        <div>
+          <span id="quiz-tag" class="quiz-tag-label">Tantangan Pos 1</span>
+          <h2 id="quiz-header-title" class="modal-title-md">Pertanyaan 1 dari 3</h2>
+        </div>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-quiz">✕</button>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-shirly-col">
+          <div class="quiz-shirly-portrait">
+            <img id="quiz-shirly-img" src="aset/shirly-mikir.png" alt="Shirly Kuis" />
+          </div>
+          <span class="shirly-mood-pill mood-mikir" id="quiz-shirly-mood">🤔 Shirly Mikir</span>
+          <p id="quiz-shirly-caption" class="quiz-caption-text">
+            Amati data simulasi tadi dan pilih jawaban paling tepat!
+          </p>
+        </div>
+
+        <div>
+          <p id="quiz-question-text" class="quiz-question-body"></p>
+          <div id="quiz-options-list"></div>
+          <div id="quiz-feedback" class="feedback-box hidden"></div>
+          <div class="quiz-next-row">
+            <button type="button" class="btn-game-3d btn-emerald" id="btn-quiz-next">
+              Lanjut ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: CATATAN KONSEP & RUMUS GELOMBANG SMA
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-notes">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📘 Catatan Ekspedisi: Gelombang Fisika SMA</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-notes">✕</button>
+      </div>
+      <div class="notes-stack">
+        <div class="control-group">
+          <h4 class="note-title-teal">1. Gelombang Mekanik &amp; Besaran Dasar (Pos 1)</h4>
+          <p>Cepat rambat gelombang memenuhi <strong>v = λ · f = λ / T</strong>. Persamaan gelombang berjalan: <strong>y(x,t) = A sin(ωt ± kx)</strong> dengan ω = 2πf dan k = 2π/λ.</p>
+        </div>
+        <div class="control-group">
+          <h4 class="note-title-gold">2. Gelombang Berdiri / Stasioner (Pos 2)</h4>
+          <p>Terbentuk dari interferensi dua gelombang berlawanan arah. Titik dengan amplitudo nol disebut <strong>Simpul (S)</strong>, sedangkan amplitudo maksimum disebut <strong>Perut (P)</strong>.</p>
+        </div>
+        <div class="control-group">
+          <h4 class="note-title-sky">3. Gelombang Bunyi &amp; Pelayangan (Pos 3)</h4>
+          <p>Pelayangan bunyi terjadi akibat superposisi dua bunyi berfrekuensi sedikit berbeda: <strong>f_layang = |f₁ − f₂|</strong>. Taraf intensitas: <strong>TI = 10 log(I / I₀)</strong>.</p>
+        </div>
+        <div class="control-group">
+          <h4 class="note-title-purple">4. Gelombang Cahaya: Interferensi &amp; Difraksi (Pos 4)</h4>
+          <p>Pada interferensi celah ganda Young, pola terang terjadi saat <strong>d · (y / L) = n · λ</strong> dan pola gelap saat <strong>d · (y / L) = (n − ½) · λ</strong>.</p>
+        </div>
+        <div class="control-group">
+          <h4 class="note-title-emerald">5. Superposisi &amp; Stabilisasi Spektrum (Pos 5)</h4>
+          <p>Interferensi destruktif terjadi saat beda fase dua gelombang adalah <strong>180° (π rad)</strong> sehingga saling melemahkan/meniadakan gangguan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: LENCANA PRESTASI
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-badges">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🏅 Lencana Penjelajah Gelombang</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-badges">✕</button>
+      </div>
+      <div class="badge-grid" id="badges-grid"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 4: DASHBOARD HASIL BELAJAR, REFLEKSI & EXPORT/IMPORT LOCALSTORAGE
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-results">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📊 Hasil Belajar &amp; Refleksi Siswa</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-results">✕</button>
+      </div>
+
+      <div id="results-summary-box" class="results-summary-wrap"></div>
+
+      <div class="form-field">
+        <label for="student-reflection-input">Catatan Refleksi Belajar Siswa:</label>
+        <textarea id="student-reflection-input" rows="2" placeholder="Tuliskan konsep gelombang yang paling kamu pahami atau hal menarik selama ekspedisi..."></textarea>
+      </div>
+      <button type="button" class="btn-primary mb-16" id="btn-save-reflection">
+        💾 Simpan Refleksi ke Perangkat
+      </button>
+
+      <div class="export-actions-row">
+        <button type="button" class="btn-primary btn-secondary flex-1" id="btn-export-json">⬇ Export Data (.JSON)</button>
+        <button type="button" class="btn-primary btn-secondary flex-1" id="btn-export-csv">⬇ Export Rekap (.CSV)</button>
+        <label class="btn-primary btn-secondary flex-1 label-upload">
+          ⬆ Import Data (.JSON)
+          <input type="file" id="input-import-json" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: PENGATURAN & IDENTITAS PENJELAJAH
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>⚙️ Pengaturan &amp; Identitas Penjelajah</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-settings">✕</button>
+      </div>
+
+      <div class="form-field">
+        <label for="input-player-name">Nama Lengkap Siswa:</label>
+        <input type="text" id="input-player-name" placeholder="Contoh: Handayani Putri" />
+      </div>
+      <div class="form-field">
+        <label for="input-player-class">Kelas / Rombel SMA:</label>
+        <input type="text" id="input-player-class" placeholder="Contoh: XI IPA 2" />
+      </div>
+      <div class="form-field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-bgm" checked />
+          <span>Aktifkan Musik Latar Permainan (BGM / Bgsound)</span>
+        </label>
+      </div>
+      <div class="form-field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-sfx" checked />
+          <span>Aktifkan Efek Suara &amp; Nada Uji Gelombang</span>
+        </label>
+      </div>
+      <div class="form-field">
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-tts" checked />
+          <span>Aktifkan Suara Narasi Shirly (Bahasa Indonesia)</span>
+        </label>
+      </div>
+
+      <button type="button" class="btn-primary btn-gold" id="btn-save-settings">
+        ✓ Simpan Pengaturan
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 6: MODE KELAS (GURU) - BANK SOAL & REKAP
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modal-teacher">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🎓 Mode Kelas (Guru) — Studio Soal &amp; Progres</h2>
+        <button type="button" class="btn-close-modal" data-close-modal="modal-teacher">✕</button>
+      </div>
+
+      <p class="teacher-intro-text">
+        Bapak/Ibu Guru dapat menambahkan soal latihan tambahan ke dalam Pos pilihan (atau mengedit langsung berkas <code>soal.js</code>) serta mereset progres simulasi kelas.
+      </p>
+
+      <div class="form-field">
+        <label for="teacher-pos-select">Pilih Pos Tujuan:</label>
+        <select id="teacher-pos-select">
+          <option value="1">Pos 1: Gelombang Mekanik &amp; Tali</option>
+          <option value="2">Pos 2: Gelombang Berdiri &amp; Resonansi</option>
+          <option value="3">Pos 3: Gelombang Bunyi &amp; Pelayangan</option>
+          <option value="4">Pos 4: Gelombang Cahaya (Interferensi &amp; Difraksi)</option>
+          <option value="5">Pos 5: Evaluasi Akhir &amp; Badai Spektrum</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="teacher-q-text">Teks Pertanyaan Baru:</label>
+        <textarea id="teacher-q-text" rows="2" placeholder="Tuliskan pertanyaan fisika gelombang..."></textarea>
+      </div>
+
+      <div class="options-grid-2">
+        <div class="form-field"><label>Opsi A:</label><input type="text" id="teacher-opt-0" placeholder="Pilihan A" /></div>
+        <div class="form-field"><label>Opsi B:</label><input type="text" id="teacher-opt-1" placeholder="Pilihan B" /></div>
+        <div class="form-field"><label>Opsi C:</label><input type="text" id="teacher-opt-2" placeholder="Pilihan C" /></div>
+        <div class="form-field"><label>Opsi D:</label><input type="text" id="teacher-opt-3" placeholder="Pilihan D" /></div>
+      </div>
+
+      <div class="options-grid-2-asym">
+        <div class="form-field">
+          <label for="teacher-correct-idx">Kunci Benar:</label>
+          <select id="teacher-correct-idx">
+            <option value="0">Opsi A</option>
+            <option value="1">Opsi B</option>
+            <option value="2">Opsi C</option>
+            <option value="3">Opsi D</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="teacher-exp-text">Pembahasan Singkat:</label>
+          <input type="text" id="teacher-exp-text" placeholder="Penjelasan konsep jawaban benar..." />
+        </div>
+      </div>
+
+      <div class="teacher-btn-row">
+        <button type="button" class="btn-primary flex-2" id="btn-teacher-add-q">
+          + Tambahkan Soal ke Bank Pos
+        </button>
+        <button type="button" class="btn-primary btn-secondary btn-danger-outline flex-1" id="btn-teacher-reset-progress">
+          Reset Progres Siswa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi (Pengganti alert) -->
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- Menghubungkan File Bank Soal & Logika Game Terpisah -->
+  <script src="aset/soal.js"></script>
+  <script src="aset/game.js"></script>
+</body>
+</html>
